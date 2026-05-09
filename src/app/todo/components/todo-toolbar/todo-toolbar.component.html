@@ -1,0 +1,39 @@
+<footer class="toolbar">
+  <span class="count">
+    {{ remainingCount() }}
+    {{
+      remainingCount() <= 1 ? 'tâche restante' : 'tâches restantes'
+    }}
+  </span>
+  <div class="filters" role="group" aria-label="Filtrer les tâches">
+    <button
+      type="button"
+      class="filter"
+      [class.filter--active]="activeFilter() === 'all'"
+      (click)="selectFilter('all')"
+    >
+      Toutes
+    </button>
+    <button
+      type="button"
+      class="filter"
+      [class.filter--active]="activeFilter() === 'active'"
+      (click)="selectFilter('active')"
+    >
+      À faire
+    </button>
+    <button
+      type="button"
+      class="filter"
+      [class.filter--active]="activeFilter() === 'done'"
+      (click)="selectFilter('done')"
+    >
+      Terminées
+    </button>
+  </div>
+  @if (hasCompleted()) {
+    <button type="button" class="btn btn-link" (click)="onClearCompleted()">
+      Effacer les terminées
+    </button>
+  }
+</footer>

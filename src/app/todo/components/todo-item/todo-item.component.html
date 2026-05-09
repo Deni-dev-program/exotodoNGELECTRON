@@ -1,0 +1,22 @@
+<li class="todo-item" [class.todo-item--done]="todo().done">
+  <label class="todo-label">
+    <input
+      type="checkbox"
+      class="todo-check"
+      [checked]="todo().done"
+      (change)="onToggle()"
+      [attr.aria-label]="
+        todo().done ? 'Marquer comme à faire' : 'Marquer comme terminée'
+      "
+    />
+    <span class="todo-title">{{ todo().title }}</span>
+  </label>
+  <button
+    type="button"
+    class="btn btn-ghost btn-icon"
+    (click)="onRemove()"
+    aria-label="Supprimer la tâche"
+  >
+    ×
+  </button>
+</li>

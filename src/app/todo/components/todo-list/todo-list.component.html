@@ -1,0 +1,19 @@
+@if (todos().length === 0) {
+  <p class="empty">
+    @if (emptyCatalog()) {
+      Aucune tâche pour l’instant. Commencez par en ajouter une.
+    } @else {
+      Aucune tâche dans ce filtre.
+    }
+  </p>
+} @else {
+  <ul class="todo-list">
+    @for (todo of todos(); track todo.id) {
+      <app-todo-item
+        [todo]="todo"
+        (toggled)="toggled.emit($event)"
+        (removed)="removed.emit($event)"
+      />
+    }
+  </ul>
+}

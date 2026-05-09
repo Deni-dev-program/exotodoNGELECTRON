@@ -1,0 +1,25 @@
+<div class="page">
+  <app-todo-header />
+
+  <section class="card" aria-label="Nouvelle tâche">
+    <app-todo-form (taskAdded)="todoService.add($event)" />
+  </section>
+
+  <section class="card list-card" aria-label="Liste des tâches">
+    <app-todo-list
+      [todos]="todoService.filtered()"
+      [emptyCatalog]="todoService.todos().length === 0"
+      (toggled)="todoService.toggle($event)"
+      (removed)="todoService.remove($event)"
+    />
+    @if (todoService.todos().length > 0) {
+      <app-todo-toolbar
+        [remainingCount]="todoService.remainingCount()"
+        [activeFilter]="todoService.filter()"
+        [hasCompleted]="todoService.hasCompleted()"
+        (filterChange)="todoService.setFilter($event)"
+        (clearCompleted)="todoService.clearCompleted()"
+      />
+    }
+  </section>
+</div>

@@ -1,0 +1,11 @@
+<form class="add-row" (submit)="submit(taskInput, $event)">
+  <input
+    #taskInput
+    type="text"
+    class="add-input"
+    placeholder="Que voulez-vous faire ?"
+    autocomplete="off"
+    aria-label="Titre de la tâche"
+  />
+  <button type="submit" class="btn btn-primary">Ajouter</button>
+</form>
